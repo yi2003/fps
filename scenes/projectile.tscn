@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/projectile.gd" id="1_projectile"]
+[ext_resource type="PackedScene" uid="uid://c24jkbfb0q1uo" path="res://player/projectile/projectile_model.glb" id="2_model"]
+[ext_resource type="Material" path="res://player/projectile/projectile_material.tres" id="3_material"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_proj"]
+radius = 0.15
+
+[node name="Projectile" type="Area3D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_projectile")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+material_override = ExtResource("3_material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_proj")

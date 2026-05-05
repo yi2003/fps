@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dltg1br8vmflb"]
+
+[ext_resource type="Script" path="res://mob/bat/bat.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dafmox4lvuyey" path="res://mob/bat/bat_model.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://bdcoc4ciall86" path="res://mob/mob_take_damage.wav" id="3_hurt"]
+[ext_resource type="AudioStream" uid="uid://0866gr5j4sjl" path="res://mob/mob_ko.wav" id="4_death"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bat"]
+radius = 0.5
+height = 1.0
+
+[node name="Bat" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_bat")
+
+[node name="HurtSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_hurt")
+volume_db = -3.0
+max_distance = 30.0
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_death")
+volume_db = 0.0
+max_distance = 30.0
